@@ -1,0 +1,20 @@
+# Built binaries
+/libgen
+*.exe
+
+# Partial and downloaded files
+*.part
+*.pdf
+*.epub
+*.djvu
+*.mobi
+*.azw3
+*.cbr
+*.cbz
+*.bib
+
+# OS / editor artifacts
+.DS_Store
+*.swp
+*.swo
+*~
