@@ -668,6 +668,38 @@ func TestDownloadOutputDirCreatesMissingDirectory(t *testing.T) {
 	}
 }
 
+func TestFilenameFromHeaderSuccinct(t *testing.T) {
+	cases := []struct{ in, want string }{
+		{
+			`Weinberg on Writing_ The Fieldstone Method{Gerald M. Weinberg}(2011, Weinberg &amp_ Weinberg){114860839} libgen.li.pdf`,
+			"Weinberg on Writing - Gerald M. Weinberg (2011).pdf",
+		},
+		{
+			`[Computer science series - Computer science series] The psychology of computer programming{Gerald M Weinberg}(1971, New York, Van Nostrand Reinhold){91968008} libgen.li.pdf`,
+			"The psychology of computer programming - Gerald M Weinberg (1971).pdf",
+		},
+		{
+			`[The Nature of Order - The Nature of Order] The Luminous Ground_ The Nature of Order, Book 4_ An Essay on the Art of Building and the Nature ...{Christopher Alexander}(2003, CES Publishing){917562.pdf`,
+			"The Luminous Ground - Christopher Alexander (2003).pdf",
+		},
+		{
+			`[The Nature of Order - The Nature of Order] The Process of Creating Life_ Nature of Order, Book 2_ An Essay on the Art of Building and the Na...{Christopher Alexander}(2004, Center for Environment.pdf`,
+			"The Process of Creating Life - Christopher Alexander (2004).pdf",
+		},
+		{
+			`A Long Title Without Subtitle ...{Jane Doe}(1999, Pub.epub`,
+			"A Long Title Without Subtitle - Jane Doe (1999).epub",
+		},
+		{`DirBook.pdf`, "DirBook.pdf"},
+	}
+	for _, tc := range cases {
+		cd := `attachment; filename="` + tc.in + `"`
+		if got := filenameFromHeader(cd, "fallback"); got != tc.want {
+			t.Errorf("filenameFromHeader(%q)\n got  %q\n want %q", tc.in, got, tc.want)
+		}
+	}
+}
+
 func TestSanitizeFilenameUTF8HTMLAndFAT32(t *testing.T) {
 	got := sanitizeFilename(`A &amp; B: Title? *Test*.pdf`, "fallback")
 	if got != "A & B_ Title_ _Test_.pdf" {

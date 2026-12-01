@@ -875,7 +875,49 @@ func filenameFromHeader(contentDisposition, fallback string) string {
 			}
 		}
 	}
-	return sanitizeFilename(raw, fallback)
+	return sanitizeFilename(succinctName(raw), fallback)
+}
+
+var libgenYearRe = regexp.MustCompile(`^\((\d{4})`)
+
+// succinctName shortens libgen's "[Series] Title_ Subtitle{Author}(Year, Publisher){id} libgen.li.ext"
+// filenames to "Title - Author (Year).ext". Names that do not match the pattern are returned unchanged.
+func succinctName(name string) string {
+	open := strings.Index(name, "{")
+	if open < 0 {
+		return name
+	}
+	end := strings.Index(name[open:], "}")
+	if end < 0 {
+		return name
+	}
+	end += open
+
+	title := name[:open]
+	if strings.HasPrefix(title, "[") {
+		if i := strings.Index(title, "] "); i >= 0 {
+			title = title[i+2:]
+		}
+	}
+	if i := strings.Index(title, "_ "); i >= 0 {
+		title = title[:i]
+	}
+	title = strings.TrimSpace(strings.TrimSuffix(strings.TrimSpace(title), "..."))
+	if title == "" {
+		return name
+	}
+
+	out := title
+	if author := strings.TrimSpace(name[open+1 : end]); author != "" {
+		out += " - " + author
+	}
+	if m := libgenYearRe.FindStringSubmatch(name[end+1:]); m != nil {
+		out += " (" + m[1] + ")"
+	}
+	if ext := filepath.Ext(name); !strings.ContainsAny(ext, " {}()") {
+		out += ext
+	}
+	return out
 }
 
 func sanitizeFilename(name, fallback string) string {
