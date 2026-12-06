@@ -129,7 +129,7 @@ func (d *DownloadItem) ETA() time.Duration {
 		return 0
 	}
 	secs := float64(d.Total-d.Downloaded) / d.SpeedBps
-	return (time.Duration(secs*float64(time.Second))).Round(time.Second)
+	return (time.Duration(secs * float64(time.Second))).Round(time.Second)
 }
 
 // MirrorEntry holds the live probe state for a single LibGen+ mirror.

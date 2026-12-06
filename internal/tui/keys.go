@@ -4,10 +4,10 @@ import "github.com/charmbracelet/bubbles/key"
 
 // KeyMap defines all keyboard shortcuts for the Limoni-inspired TUI.
 type KeyMap struct {
-	Quit, ForceQuit, Help, Search, FocusNext, FocusPrev, Back key.Binding
-	Up, Down, Top, Bottom, PageUp, PageDown                   key.Binding
-	NextPage, PrevPage, Select, Download, BibTeX, CopyURL     key.Binding
-	Filters, Mirrors, Downloads, Sort, SortOrder, QuickExt    key.Binding
+	Quit, ForceQuit, Help, Search, FocusNext, FocusPrev, Back         key.Binding
+	Up, Down, Top, Bottom, PageUp, PageDown                           key.Binding
+	NextPage, PrevPage, Select, Download, BibTeX, CopyURL             key.Binding
+	Filters, Mirrors, Downloads, Sort, SortOrder, QuickExt            key.Binding
 	ClearFilters, Retry, CancelDownload, SwitchIPFS, TabPrev, TabNext key.Binding
 }
 

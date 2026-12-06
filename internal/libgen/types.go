@@ -86,14 +86,14 @@ type BookInfo struct {
 
 // DownloadResult describes a completed file download.
 type DownloadResult struct {
-	Path          string
-	FileName      string
-	BytesWritten  int64
-	TotalBytes    int64
-	ActualMD5     string
-	ExpectedMD5   string
-	MD5Verified   bool
-	ResolvedURL   string
+	Path         string
+	FileName     string
+	BytesWritten int64
+	TotalBytes   int64
+	ActualMD5    string
+	ExpectedMD5  string
+	MD5Verified  bool
+	ResolvedURL  string
 }
 
 // ProgressFunc is called periodically during download with bytes downloaded and total bytes (-1 if unknown).
