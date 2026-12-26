@@ -25,5 +25,7 @@ jobs:
         run: go vet ./...
       - name: Test with race detector
         run: go test -race ./...
-      - name: Build binary
-        run: go build ./cmd/libgen
+      - name: Build binaries
+        run: |
+          go build ./cmd/libgen
+          go build ./cmd/libgen-gui
