@@ -4,7 +4,7 @@ CLI, terminal UI (TUI), and native desktop GUI for searching, inspecting, and do
 
 ## Desktop GUI (`libgen-gui`)
 
-Built with [NSGo](https://nsgo.dev) (native GTK 4 on Linux via `purego`, zero CGO required). Features live search with quick format/language filters, a resizable Book Inspector (`Overview`, `Mirrors`, `BibTeX`), a dedicated download manager (progress, speed/ETA, MD5 verification, retry, IPFS fallback, open/reveal file), a live mirror health dashboard, command palette (`Ctrl+K`), native folder picker/clipboard, and automatic light/dark theming.
+Native GTK 4 desktop app on Linux (zero CGO required). Features live search with quick format/language filters, a resizable Book Inspector (`Overview`, `Mirrors`, `BibTeX`), a dedicated download manager (progress, speed/ETA, MD5 verification, retry, IPFS fallback, open/reveal file), a live mirror health dashboard, command palette (`Ctrl+K`), native folder picker/clipboard, and automatic light/dark theming.
 
 | Dark Mode — Explore & Inspector | Light Mode — Explore & BibTeX |
 | :---: | :---: |
